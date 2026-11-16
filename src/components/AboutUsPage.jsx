@@ -90,6 +90,7 @@ export default function AboutUsPage() {
     <main className="about-us">
       <PageHero
         className="about-us-hero"
+        image={a.imgHero}
         title={
           <>
             Built For The Long
@@ -193,22 +194,22 @@ export default function AboutUsPage() {
           <div className="about-us__equipment-grid">
             <img
               src={a.imgRectangle}
-              alt="Training equipment at the studio"
+              alt="Squat rack at the studio"
               loading="lazy"
             />
             <img
               src={a.imgRectangle1}
-              alt="Infitnity training space"
+              alt="Dumbbells and benches"
               loading="lazy"
             />
             <img
-              src={a.imgRectangle}
-              alt="Training equipment at the studio"
+              src={a.imgRectangle4}
+              alt="Multi station equipment"
               loading="lazy"
             />
             <img
-              src={a.imgRectangle1}
-              alt="Infitnity training space"
+              src={a.imgRectangle5}
+              alt="Treadmills and cardio area"
               loading="lazy"
             />
           </div>
