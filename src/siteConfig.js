@@ -1,15 +1,16 @@
 // The defaults reproduce the supplied Figma content. Set real details before launch.
 export const siteConfig = {
   contactEndpoint:
-    import.meta.env.VITE_CONTACT_ENDPOINT || 'https://example.com/api/contact',
-  email: import.meta.env.VITE_CONTACT_EMAIL || 'hello@affinityfitness.com',
-  phone: import.meta.env.VITE_CONTACT_PHONE || '+1 (212) 555-0199',
+    import.meta.env.VITE_CONTACT_ENDPOINT ||
+    'https://script.google.com/macros/s/AKfycbySOnEBZByjXdSeumpto8ez3FvRwI7EU3LpVRf49EaitsjDtQCfEfBhXsIUexVyKvxj/exec',
+  email: import.meta.env.VITE_CONTACT_EMAIL || 'infitnity.kp@gmail.com',
+  phone: import.meta.env.VITE_CONTACT_PHONE || '+91 96738 90381',
   address:
     import.meta.env.VITE_CONTACT_ADDRESS ||
-    '123 Fitness Way, Downtown District, NY 10001',
-  instagram: import.meta.env.VITE_INSTAGRAM_URL || 'https://instagram.com',
-  twitter: import.meta.env.VITE_TWITTER_URL || 'https://twitter.com',
-  youtube: import.meta.env.VITE_YOUTUBE_URL || 'https://youtube.com',
+    '101, Marvel Alaina, Suyojana Society, Meera Nagar, Lane 8, Koregaon Park, Pune - 411001',
+  instagram:
+    import.meta.env.VITE_INSTAGRAM_URL ||
+    'https://www.instagram.com/infitnity.pune?fqnt=MTFsY3VtdjY2b3QyZA==',
   privacy: import.meta.env.VITE_PRIVACY_URL || '',
   terms: import.meta.env.VITE_TERMS_URL || '',
   videos: [

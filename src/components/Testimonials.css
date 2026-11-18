@@ -1,5 +1,5 @@
 .testimonials {
-  padding: 0 0 150px;
+  padding: 0 0 var(--section-space);
   overflow: hidden;
   --card-width: min(949px, calc(100vw - 140px));
 }
@@ -166,7 +166,7 @@
 @media (max-width: 760px) {
   .testimonials {
     --card-width: min(398px, calc(100vw - 32px));
-    padding: 0 0 80px;
+    padding: 0 0 var(--section-space);
   }
   .testimonials > .container {
     margin-bottom: 50px;

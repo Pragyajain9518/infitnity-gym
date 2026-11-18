@@ -4,7 +4,7 @@ import './Navbar.css'
 
 const links = [
   ['services', 'Services'],
-  ['coaches', 'Coaches'],
+  // ['coaches', 'Coaches'],
   ['about', 'About Us'],
   ['testimonials', 'Testimonials'],
   ['contact', 'Contact Us'],

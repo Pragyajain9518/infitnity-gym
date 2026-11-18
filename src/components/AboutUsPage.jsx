@@ -90,7 +90,7 @@ export default function AboutUsPage() {
     <main className="about-us">
       <PageHero
         className="about-us-hero"
-        image={a.imgHero}
+        image="/photos/gym-hero-racks.jpg"
         title={
           <>
             Built For The Long

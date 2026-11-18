@@ -16,7 +16,7 @@ const questions = [
   ],
   [
     'What are the facility hours?',
-    'Mon – Fri: 5am – 10pm. Sat – Sun: 7am – 8pm.',
+    'Mon – Sat: 6am – 10pm. Sunday: 7am – 3pm.',
   ],
 ]
 export default function FaqAssistant() {

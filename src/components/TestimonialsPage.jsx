@@ -1,6 +1,4 @@
-import { useRef, useState } from 'react'
 import assets from '../assets/design-assets.json'
-import { isPlaceholderUrl, siteConfig } from '../siteConfig'
 import { CallToAction } from './Shared'
 
 const a = assets['1:424']
@@ -54,15 +52,25 @@ const stories = [
     a.imgRectangle8,
   ],
 ]
-const journeys = [
-  ['Elena Rossi', 'Elite Member', a.imgThumbnail],
-  ['Kevin Sterling', 'Transformation', a.imgThumbnail1],
-  ['Sruthi K.', 'Lifestyle Coaching', a.imgThumbnail2],
+const spaces = [
+  [
+    'Free Weight Zone',
+    'Adjustable benches and a full dumbbell rack',
+    '/photos/gym-free-weights.jpg',
+  ],
+  [
+    'Strength Rigs',
+    'Power racks with Olympic bumper plates',
+    '/photos/gym-power-racks.jpg',
+  ],
+  [
+    'Training Floor',
+    'Open, naturally lit floor surrounded by greenery',
+    '/photos/gym-training-floor.jpg',
+  ],
 ]
 
 export default function TestimonialsPage() {
-  const [selected, setSelected] = useState(null)
-  const dialog = useRef(null)
   return (
     <main>
       <section className="page-intro container">
@@ -131,26 +139,16 @@ export default function TestimonialsPage() {
         </div>
       </section>
       <section className="container journey-section">
-        <span className="eyebrow">Results, Unscripted</span>
-        <h2>Watch Their Journey</h2>
+        <span className="eyebrow">Inside Infitnity</span>
+        <h2>Step Into Our Space</h2>
         <div className="journey-grid">
-          {journeys.map(([name, role, image], index) => (
+          {spaces.map(([name, description, image]) => (
             <article key={name}>
-              <button
-                className="journey-thumbnail"
-                aria-label={`Watch ${name}’s journey`}
-                onClick={() => {
-                  setSelected({ name, image, url: siteConfig.videos[index] })
-                  dialog.current.showModal()
-                }}
-              >
-                <img src={image} alt={name} loading="lazy" />
-                <span>
-                  <img src={a.imgPlay} alt="" />
-                </span>
-              </button>
+              <div className="journey-thumbnail">
+                <img src={image} alt={`Infitnity ${name}`} loading="lazy" />
+              </div>
               <h3>{name}</h3>
-              <p>{role}</p>
+              <p>{description}</p>
             </article>
           ))}
         </div>
@@ -159,47 +157,6 @@ export default function TestimonialsPage() {
         Take the first step towards a stronger, pain-free future. Consult with
         our master trainers today.
       </CallToAction>
-      <dialog ref={dialog} className="media-dialog">
-        <button
-          className="dialog-close"
-          aria-label="Close video"
-          onClick={() => dialog.current.close()}
-        >
-          ×
-        </button>
-        <h2>{selected?.name}’s Journey</h2>
-        {!isPlaceholderUrl(selected?.url) ? (
-          <video
-            key={selected.url}
-            src={selected.url}
-            poster={selected.image}
-            controls
-            playsInline
-            preload="metadata"
-          >
-            Your browser does not support video playback.
-          </video>
-        ) : (
-          <>
-            <img
-              className="video-placeholder"
-              src={selected?.image}
-              alt={selected?.name || ''}
-            />
-            <p>
-              Video preview coming soon. Talk with our team to learn more about
-              our members’ progress.
-            </p>
-            <a
-              className="button"
-              href="#contact"
-              onClick={() => dialog.current.close()}
-            >
-              Talk to us
-            </a>
-          </>
-        )}
-      </dialog>
     </main>
   )
 }

@@ -1,5 +1,5 @@
 .stats {
-  padding: 105px 0;
+  padding-block: var(--section-space);
   background: radial-gradient(ellipse at 0% 0%, #ff6a000a, transparent 60%);
 }
 .stats__inner {
@@ -34,7 +34,7 @@
 }
 @media (max-width: 760px) {
   .stats {
-    padding: 24px 0;
+    padding-block: var(--section-space);
     background: #141010;
   }
   .stats__item {

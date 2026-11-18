@@ -1,5 +1,5 @@
 .features {
-  padding-bottom: 100px;
+  padding-bottom: var(--section-space);
 }
 .features__inner {
   width: min(1200px, calc(100% - 80px));
@@ -63,7 +63,7 @@
 }
 @media (max-width: 760px) {
   .features {
-    padding: 50px 0 80px;
+    padding: 0 0 var(--section-space);
   }
   .features__inner {
     width: calc(100% - 32px);

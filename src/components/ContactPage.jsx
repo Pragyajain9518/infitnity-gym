@@ -31,10 +31,13 @@ export default function ContactPage() {
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        // text/plain avoids a CORS preflight, which Google Apps Script does not support.
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(fields),
       })
       if (!response.ok) throw new Error('Submission failed')
+      const result = await response.json().catch(() => ({}))
+      if (result.ok === false) throw new Error('Submission failed')
       setStatus(
         'Thank you! Your message has been sent. Our team will be in touch.',
       )
@@ -155,9 +158,9 @@ export default function ContactPage() {
               <div>
                 <h3>Hours</h3>
                 <p>
-                  Mon - Fri: 5am - 10pm
+                  Mon - Sat: 6am - 10pm
                   <br />
-                  Sat - Sun: 7am - 8pm
+                  Sunday: 7am - 3pm
                 </p>
               </div>
             </li>
@@ -166,8 +169,6 @@ export default function ContactPage() {
           <div className="social-links">
             {[
               ['Instagram', a.imgInstagram, siteConfig.instagram],
-              ['Twitter', a.imgTwitter, siteConfig.twitter],
-              ['YouTube', a.imgYoutube, siteConfig.youtube],
             ].map(([name, image, href]) => (
               <a
                 key={name}
@@ -186,15 +187,25 @@ export default function ContactPage() {
         <span className="eyebrow">Visit Our Facility</span>
         <h2>Find Your Way to Elite Performance</h2>
         <div className="facility-map">
-          <img
-            src={a.imgMapContainer}
-            alt="Illustrated map showing the Infitnity HQ location"
+          <iframe
+            title="Map showing the Infitnity gym location"
+            src={`https://www.google.com/maps?q=${encodeURIComponent(
+              `Infitnity, ${siteConfig.address}`,
+            )}&output=embed`}
             loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
           />
-          <span className="facility-map__label">Infitnity HQ</span>
-          <span className="facility-map__pin">
-            <img src={a.imgTarget} alt="" />
-          </span>
+          <a
+            className="facility-map__label"
+            href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+              siteConfig.address,
+            )}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Infitnity HQ · Get Directions
+          </a>
         </div>
       </section>
     </main>

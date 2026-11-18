@@ -45,7 +45,7 @@ const pillars = [
     eyebrow: 'Recovery & Rebuilding',
     title: 'Rehab',
     copy: 'Coming back from an injury, managing a chronic condition, or rebuilding strength post-partum can feel uncertain, but it’s also a chance to move better than before. With careful, progressive training tailored to your body, we help you restore confidence, improve mobility, and rebuild strength safely, so you return stronger and ready for long-term health.',
-    image: a.imgRectangle14,
+    image: '/photos/rehab.jpg',
     points: [
       'We work with your doctors to ensure personalized support',
       'Move better than before with guided, progressive training',

@@ -24,8 +24,6 @@ export default function Footer() {
               <ul>
                 {[
                   ['Instagram', siteConfig.instagram],
-                  ['Twitter', siteConfig.twitter],
-                  ['YouTube', siteConfig.youtube],
                 ].map(([label, href]) => (
                   <li key={label}>
                     <a href={href} target="_blank" rel="noreferrer">
