@@ -1,4 +1,3 @@
-import assets from '../assets/design-assets.json'
 import './ValueSection.css'
 const features = [
   [
@@ -40,7 +39,7 @@ export default function ValueSection() {
           {features.map(([title, description]) => (
             <li key={title}>
               <span className="value__icon">
-                <img src={assets['1:2531'].imgIcon3} alt="" />
+                <img src="/design/check-blue.svg" alt="" />
               </span>
               <div>
                 <h3>{title}</h3>

@@ -22,7 +22,7 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 10% 85%, #ff6a0026, transparent 55%),
+    radial-gradient(ellipse at 18% 70%, var(--blue-glow), transparent 60%),
     linear-gradient(90deg, #0b0b0b, #0b0b0bb3 53.365%, transparent);
 }
 .hero__content {

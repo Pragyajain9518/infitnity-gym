@@ -80,6 +80,7 @@
   margin-bottom: 20px;
 }
 .services__card a {
+  color: var(--blue);
   display: inline-flex;
   gap: 12px;
   align-items: center;
@@ -90,8 +91,11 @@
   height: 24px;
   display: grid;
   place-items: center;
-  border: 1px solid #ffffff33;
+  border: 1px solid var(--blue);
   border-radius: 50%;
+}
+.services__card.is-active a {
+  color: #000;
 }
 .services__card.is-active a span {
   border-color: #000;

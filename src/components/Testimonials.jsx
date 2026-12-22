@@ -1,25 +1,10 @@
 import { useEffect, useState } from 'react'
 import assets from '../assets/design-assets.json'
 import './Testimonials.css'
+import { members } from '../members'
 const a = assets['1:2531']
-const david = {
-  name: 'David Chen',
-  role: 'Entrepreneur',
-  quote:
-    'I was exhausted from generic HIIT classes that left me injured and burned out. The periodized strength programming completely changed my physique. I dropped 14% body fat while adding 12lbs of lean muscle in under 6 months.',
-  result: '-14% Body Fat',
-  image: a.imgImage1,
-}
-const sarah = {
-  name: 'Sarah Jenkins',
-  role: 'Software Engineer',
-  quote:
-    'After 3 years of chronic back pain, I thought my lifting days were over. Infitnity’s biomechanics screening identified a severe imbalance in my kinetic chain. 12 weeks later, I’m completely pain-free and pulling 405lbs off the floor.',
-  result: '+85lbs Deadlift',
-  image: a.imgImage,
-}
-// The source design uses these two stories across its four carousel positions.
-const testimonials = [david, sarah, david, sarah]
+// Four member stories with photos, shown in the carousel.
+const testimonials = members.filter((m) => m.image).slice(0, 4)
 export default function Testimonials() {
   const [current, setCurrent] = useState(1)
   const [paused, setPaused] = useState(false)
@@ -63,7 +48,7 @@ export default function Testimonials() {
               aria-label={`Testimonial ${index + 1} of 4`}
             >
               <div className="testimonials__photo">
-                <img src={item.image} alt="" loading="lazy" />
+                <img src={item.image} alt={item.name} loading="lazy" />
               </div>
               <div className="testimonials__body">
                 <img

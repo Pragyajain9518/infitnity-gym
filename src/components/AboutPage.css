@@ -73,11 +73,11 @@
   font-weight: 700;
 }
 .about-slide__link {
+  color: var(--blue);
   display: inline-flex;
   align-items: center;
   gap: 10px;
   font-size: 14px;
-  color: var(--orange);
   margin-top: 30px;
 }
 .about-slide__number {
@@ -204,8 +204,8 @@
     color: #ffffff80;
   }
   .service-accordion small {
+    color: var(--blue);
     display: block;
-    color: var(--orange);
     text-transform: uppercase;
     font-size: 12px;
     letter-spacing: 0.5px;
@@ -282,4 +282,13 @@
   .about-slide__link {
     margin-top: 20px;
   }
+}
+
+/* Learn More: blue arrow in a blue ring */
+.about-slide__link img {
+  width: 24px;
+  height: 24px;
+  padding: 5px;
+  border: 1px solid var(--blue);
+  border-radius: 50%;
 }

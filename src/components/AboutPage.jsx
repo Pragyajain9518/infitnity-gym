@@ -80,7 +80,7 @@ function ServiceContent({ pillar, index }) {
           ))}
         </ol>
         <a className="about-slide__link" href="#contact">
-          Learn More <img src={a.imgIcon1} alt="" />
+          Learn More <img src="/design/arrow-blue.svg" alt="" />
         </a>
         <span className="about-slide__number" aria-hidden="true">
           {String(index + 1).padStart(2, '0')}

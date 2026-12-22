@@ -62,7 +62,7 @@ export default function ServicesSection() {
                     src={
                       active === index
                         ? assets['1:2531'].imgIcon
-                        : assets['1:2531'].imgIcon1
+                        : '/design/arrow-blue.svg'
                     }
                     alt=""
                   />

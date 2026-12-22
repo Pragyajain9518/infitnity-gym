@@ -1,57 +1,11 @@
 import assets from '../assets/design-assets.json'
 import { CallToAction } from './Shared'
+import { initials, members } from '../members'
 
 const a = assets['1:424']
-const stories = [
-  [
-    'David Chen',
-    'Elite Member',
-    'The personalized coaching corrected my squat mechanics in one session. Dropped 14% body fat in under 6 months.',
-    a.imgRectangle1,
-  ],
-  [
-    'Marcus Thorne',
-    'Personal Training',
-    'Consistency was always my struggle. The accountability structure at Infitnity kept me showing up even on bad days.',
-    a.imgRectangle2,
-  ],
-  [
-    'Zoe Harrington',
-    'Lifestyle Coaching',
-    'Finally, a gym that understands women’s physiology. My energy levels have doubled since starting.',
-    a.imgRectangle3,
-  ],
-  [
-    'James Holloway',
-    'Master Tier',
-    'I came for the aesthetics, I stayed for the community. The vibe here is focused but incredibly supportive.',
-    a.imgRectangle4,
-  ],
-  [
-    'Maya Webb',
-    'Elite Member',
-    'The 12-client limit makes a world of difference. No waiting for machines, just pure, uninterrupted focus.',
-    a.imgRectangle5,
-  ],
-  [
-    'Ethan Blackwell',
-    'Powerlifting',
-    'From a 200lb deadlift to 450lb. The periodized programming works if you do the work.',
-    a.imgRectangle6,
-  ],
-  [
-    'Claire Bennet',
-    'Transformation',
-    'The nutrition coaching was the missing piece. I’m eating more than ever and look better than I did at 20.',
-    a.imgRectangle7,
-  ],
-  [
-    'Alex Rivera',
-    'Elite Member',
-    'Infitnity isn’t just a gym; it’s an investment in how I’ll move for the next 40 years of my life.',
-    a.imgRectangle8,
-  ],
-]
+const featured = members.find((member) => member.name === 'Sanjana Hegde')
+// Featured member is repeated last so the grid has an even six cards
+const stories = [...members.filter((member) => member !== featured), featured]
 const spaces = [
   [
     'Free Weight Zone',
@@ -88,33 +42,25 @@ export default function TestimonialsPage() {
         className="container featured-story"
         aria-label="Featured transformation"
       >
-        <img
-          src={a.imgFeaturedImage}
-          alt="Member lifting a barbell in the studio"
-        />
+        <img src={featured.image} alt={`${featured.name} training at Infitnity`} />
         <div className="featured-story__body">
           <span className="eyebrow">Featured Transformation</span>
-          <blockquote>
-            “After 3 years of chronic back pain, I thought my lifting days were
-            over. Infitnity’s biomechanics screening identified a severe
-            imbalance in my kinetic chain. 12 weeks later, I’m completely
-            pain-free and pulling 405lbs off the floor.”
-          </blockquote>
+          <blockquote>“{featured.story || featured.quote}”</blockquote>
           <div className="featured-story__meta">
             <div className="member">
-              <img src={a.imgRectangle} alt="" />
+              <img src={featured.image} alt="" />
               <div>
-                <strong>Sarah Jenkins</strong>
-                <small>Software Engineer</small>
+                <strong>{featured.name}</strong>
+                <small>{featured.role}</small>
               </div>
             </div>
             <div>
               <small>Result</small>
-              <strong>+85lbs DL</strong>
+              <strong>{featured.result}</strong>
             </div>
             <div>
-              <small>Status</small>
-              <strong>Pain-Free</strong>
+              <small>Coach</small>
+              <strong>{featured.coach}</strong>
             </div>
           </div>
         </div>
@@ -123,12 +69,18 @@ export default function TestimonialsPage() {
         <span className="eyebrow">More Stories. More Progress</span>
         <h2>Join the hundreds of members</h2>
         <div className="story-grid">
-          {stories.map(([name, role, quote, image]) => (
+          {stories.map(({ name, role, quote, image }) => (
             <article className="story-card" key={name}>
               <img className="story-quote" src={a.imgVector} alt="" />
               <blockquote>{quote}</blockquote>
               <div className="member">
-                <img src={image} alt="" loading="lazy" />
+                {image ? (
+                  <img src={image} alt="" loading="lazy" />
+                ) : (
+                  <span className="member__initials" aria-hidden="true">
+                    {initials(name)}
+                  </span>
+                )}
                 <div>
                   <h3>{name}</h3>
                   <small>{role}</small>

@@ -9,6 +9,10 @@
   --font-sans: Helvetica, 'Helvetica Neue', Arial, sans-serif;
   --orange: #f57122;
   --orange-hover: #e13f0c;
+  /* Blue accent (labels, links, chat button, hero glow) */
+  --blue: #0083f9;
+  --blue-hover: #006fd6;
+  --blue-glow: #0083f926;
   --black: #0b0b0b;
   --dark: #111;
   --white: #fff;
@@ -132,7 +136,7 @@ a:hover {
 }
 .eyebrow {
   display: block;
-  color: var(--orange);
+  color: var(--blue);
   font-size: 16px;
   line-height: 20px;
   font-weight: 700;
@@ -162,7 +166,7 @@ a:hover {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 12% 95%, #ff6a0033, transparent 60%),
+    radial-gradient(ellipse at 18% 70%, var(--blue-glow), transparent 60%),
     linear-gradient(
       90deg,
       #0b0b0b 0%,
@@ -332,6 +336,7 @@ a:hover {
   padding: 60px;
 }
 .featured-story .eyebrow {
+  color: var(--blue);
   font-size: 12px;
   margin-bottom: 16px;
 }
@@ -655,7 +660,7 @@ a:hover {
   gap: 16px;
 }
 .faq-toggle {
-  background: #ff6a00;
+  background: var(--blue);
   border-radius: 50%;
   width: 56px;
   height: 56px;
@@ -664,7 +669,7 @@ a:hover {
   box-shadow: 0 8px 20px #0004;
 }
 .faq-toggle:hover {
-  background: var(--orange-hover);
+  background: var(--blue-hover);
 }
 .faq-panel {
   width: 399px;
@@ -917,4 +922,19 @@ a:hover {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Avatar fallback for members without a photo */
+.member__initials {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--blue);
+  background: #0083f91f;
+  border: 1px solid #0083f94d;
 }

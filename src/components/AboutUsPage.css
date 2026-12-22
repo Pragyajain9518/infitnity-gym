@@ -9,8 +9,8 @@
 .about-us__story, .about-us__minds { position: relative; isolation: isolate; }
 .about-us__story::before, .about-us__minds::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; transform: translateX(-50%); width: 100vw; background: #111; z-index: -1; }
 .about-us__eyebrow {
+  color: var(--blue);
   display: block;
-  color: var(--orange);
   font-size: 16px;
   font-weight: 700;
   margin-bottom: 16px;
@@ -131,8 +131,8 @@
   font-size: 12px;
   padding: 4px 10px;
   border-radius: 100px;
-  color: var(--orange);
-  background: #ff6a0033;
+  color: var(--blue);
+  background: #0083f933;
   text-transform: none;
 }
 .about-us__mind-role {
@@ -298,7 +298,7 @@
 .about-us__story-card em {
   display: block;
   font-size: 12px;
-  color: var(--orange);
+  color: var(--blue);
   font-style: normal;
   text-transform: uppercase;
   margin-top: 4px;
@@ -438,7 +438,7 @@
 }
 .about-us-hero .page-hero__visual::after {
   background:
-    radial-gradient(ellipse at 12% 95%, #ff6a0026, transparent 60%),
+    radial-gradient(ellipse at 18% 70%, var(--blue-glow), transparent 60%),
     linear-gradient(
       90deg,
       #0b0b0b 0%,

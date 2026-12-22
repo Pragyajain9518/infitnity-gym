@@ -57,7 +57,7 @@
   color: #ffffff8c;
 }
 .footer__impact {
-  color: var(--orange);
+  color: var(--blue);
   font-weight: 700;
 }
 @media (max-width: 760px) {

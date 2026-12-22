@@ -91,7 +91,7 @@
   margin-bottom: 8px;
 }
 .testimonials__meta p {
-  color: var(--orange);
+  color: var(--blue);
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 1.2px;
@@ -139,7 +139,7 @@
   width: 50px;
 }
 .testimonials__segments button[aria-pressed='true'] span {
-  background: var(--orange);
+  background: var(--blue);
 }
 .testimonials__counter {
   font-size: 12px;

@@ -1,6 +1,7 @@
 import './AboutUsPage.css'
 import assets from '../assets/design-assets.json'
 import { CallToAction, PageHero } from './Shared'
+import { members } from '../members'
 
 const a = assets['1:988']
 
@@ -61,29 +62,9 @@ const standards = [
   },
 ]
 
-const stories = [
-  {
-    quote:
-      'I was exhausted from generic HIIT classes that left me injured and burned out. The periodized strength programming completely changed my physique.',
-    name: 'David Chen',
-    role: 'Entrepreneur',
-    result: 'Lost 14% Body Fat',
-  },
-  {
-    quote:
-      'After 3 years of chronic back pain, I thought my lifting days were over. Infitnity’s biomechanics screening identified a severe imbalance in my kinetic chain.',
-    name: 'Sarah Jenkins',
-    role: 'Software Engineer',
-    result: '+85lbs Deadlift',
-  },
-  {
-    quote:
-      'The community here is unlike anywhere else. It’s a space where everyone is pushing themselves to be better, but with zero ego.',
-    name: 'Marcus Thorne',
-    role: 'Athlete',
-    result: 'Improved Mobility',
-  },
-]
+const stories = ['Sanjana Hegde', 'Viral Dave', 'Maitreya'].map((name) =>
+  members.find((member) => member.name === name),
+)
 
 export default function AboutUsPage() {
   return (
