@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import assets from '../assets/design-assets.json'
 import './Testimonials.css'
-import { members } from '../members'
+import { members, storyLink } from '../members'
 const a = assets['1:2531']
 // Four member stories with photos, shown in the carousel.
 const testimonials = members.filter((m) => m.image).slice(0, 4)
@@ -67,6 +67,14 @@ export default function Testimonials() {
                     <strong>{item.result}</strong>
                   </div>
                 </div>
+                <a
+                  className="testimonials__open"
+                  href={storyLink(item.name)}
+                  tabIndex={index === current ? 0 : -1}
+                  aria-label={`Read ${item.name}’s full story`}
+                >
+                  Read full story <span aria-hidden="true">→</span>
+                </a>
               </div>
             </article>
           ))}

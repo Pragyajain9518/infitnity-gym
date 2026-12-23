@@ -1,11 +1,15 @@
+import { useRef, useState } from 'react'
 import assets from '../assets/design-assets.json'
 import { CallToAction } from './Shared'
-import { initials, members } from '../members'
+import { initials, members, slug } from '../members'
 
 const a = assets['1:424']
-const featured = members.find((member) => member.name === 'Sanjana Hegde')
-// Featured member is repeated last so the grid has an even six cards
-const stories = [...members.filter((member) => member !== featured), featured]
+// Sanjana is featured first; clicking any card below shows that member here.
+const firstFeatured = 'Sanjana Hegde'
+const stories = [
+  ...members.filter((member) => member.name !== firstFeatured),
+  members.find((member) => member.name === firstFeatured),
+]
 const spaces = [
   [
     'Free Weight Zone',
@@ -25,6 +29,25 @@ const spaces = [
 ]
 
 export default function TestimonialsPage() {
+  // A link like #testimonials/ankit-yadav (from the home page) opens that story
+  const [featuredName, setFeaturedName] = useState(() => {
+    const fromLink = window.location.hash.split('/')[1]
+    return (
+      members.find((member) => slug(member.name) === fromLink)?.name ||
+      firstFeatured
+    )
+  })
+  const featuredRef = useRef(null)
+  const featured = members.find((member) => member.name === featuredName)
+  function showStory(name) {
+    setFeaturedName(name)
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)')
+      .matches
+    featuredRef.current?.scrollIntoView({
+      behavior: smooth ? 'smooth' : 'auto',
+      block: 'start',
+    })
+  }
   return (
     <main>
       <section className="page-intro container">
@@ -41,6 +64,10 @@ export default function TestimonialsPage() {
       <section
         className="container featured-story"
         aria-label="Featured transformation"
+        aria-live="polite"
+        ref={featuredRef}
+        id={slug(featured.name)}
+        key={featured.name}
       >
         <img src={featured.image} alt={`${featured.name} training at Infitnity`} />
         <div className="featured-story__body">
@@ -70,7 +97,10 @@ export default function TestimonialsPage() {
         <h2>Join the hundreds of members</h2>
         <div className="story-grid">
           {stories.map(({ name, role, quote, image }) => (
-            <article className="story-card" key={name}>
+            <article
+              className={`story-card${name === featuredName ? ' is-active' : ''}`}
+              key={name}
+            >
               <img className="story-quote" src={a.imgVector} alt="" />
               <blockquote>{quote}</blockquote>
               <div className="member">
@@ -86,6 +116,14 @@ export default function TestimonialsPage() {
                   <small>{role}</small>
                 </div>
               </div>
+              <button
+                className="story-card__open"
+                onClick={() => showStory(name)}
+                aria-label={`Read ${name}’s full story`}
+              >
+                {name === featuredName ? 'Showing above' : 'Read full story'}
+                <span aria-hidden="true">→</span>
+              </button>
             </article>
           ))}
         </div>

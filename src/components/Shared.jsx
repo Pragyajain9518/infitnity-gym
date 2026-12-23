@@ -21,7 +21,11 @@ export function Button({
       {...props}
     >
       {children}
-      {arrow && <img src={assets['1:615'].imgIcon} alt="" />}
+      {arrow && (
+        <span className="button__icon" aria-hidden="true">
+          <img src="/design/arrow-up-right-blue.svg" alt="" />
+        </span>
+      )}
     </a>
   )
 }
@@ -30,7 +34,10 @@ export function PageHero({
   children,
   image = assets['1:752'].imgHero,
   className = '',
+  // Kept for when the Coaches page is live (see the hidden button below)
+  // eslint-disable-next-line no-unused-vars
   secondary = '#coaches',
+  // eslint-disable-next-line no-unused-vars
   secondaryLabel = 'See Our Coaches',
 }) {
   return (
@@ -44,9 +51,11 @@ export function PageHero({
           <p>{children}</p>
           <div className="button-row">
             <Button />
+            {/* "See Our Coaches" hidden until the Coaches page is live
             <Button href={secondary} outline arrow={false}>
               {secondaryLabel}
             </Button>
+            */}
           </div>
         </div>
       </div>

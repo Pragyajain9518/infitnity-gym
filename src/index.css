@@ -116,6 +116,20 @@ a:hover {
 .button img {
   flex: none;
 }
+/* Arrow badge: white circle with a blue arrow */
+.button__icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.button__icon img {
+  width: 14px;
+  height: 14px;
+}
 .button:hover {
   background: var(--orange-hover);
   color: #fff;
@@ -193,9 +207,21 @@ a:hover {
   color: var(--orange);
 }
 .page-hero__body {
-  border-left: 2px solid var(--orange);
-  padding-left: 32px;
   max-width: 690px;
+}
+/* Short horizontal orange line under the headline, about 1.5 letters wide
+   (the width of "P" plus half of "E") */
+.page-hero__body::before,
+.hero__body::before {
+  content: '';
+  display: block;
+  width: calc(var(--headline-size) * 0.95);
+  height: 3px;
+  background: var(--orange);
+  margin-bottom: 28px;
+}
+.page-hero__body {
+  --headline-size: clamp(48px, 6.25vw, 90px);
 }
 .page-hero__body p {
   color: #ffffffb3;
@@ -214,7 +240,8 @@ a:hover {
   position: absolute;
   inset: -67px 15% -80px;
   z-index: -1;
-  background: radial-gradient(ellipse, #ff6a001f, transparent 65%);
+  /* Soft blue glow behind page titles (Testimonials, Contact) */
+  background: radial-gradient(ellipse, #0083f929, transparent 65%);
 }
 .page-intro h1 {
   text-transform: uppercase;
@@ -783,7 +810,11 @@ a:hover {
     letter-spacing: -1.6px;
   }
   .page-hero__body {
-    padding-left: 16px;
+    --headline-size: clamp(36px, 9vw, 48px);
+  }
+  .page-hero__body::before,
+  .hero__body::before {
+    margin-bottom: 20px;
   }
   .page-hero__body p {
     font-size: 16px;
@@ -937,4 +968,45 @@ a:hover {
   color: var(--blue);
   background: #0083f91f;
   border: 1px solid #0083f94d;
+}
+
+/* Testimonials page: whole card opens that member's story in the feature box */
+.story-card {
+  position: relative;
+  transition: border-color 0.2s, background 0.2s;
+}
+.story-card:hover {
+  border-color: #0083f966;
+  background: #141414;
+}
+.story-card.is-active {
+  border-color: var(--blue);
+}
+.story-card__open {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 20px;
+  font-size: 14px;
+  color: var(--blue);
+}
+.story-card__open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.featured-story {
+  scroll-margin-top: 100px;
+  animation: story-in 0.4s ease;
+}
+@keyframes story-in {
+  from {
+    opacity: 0.3;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .featured-story {
+    animation: none;
+  }
 }

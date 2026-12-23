@@ -1,6 +1,9 @@
 .stats {
   padding-block: var(--section-space);
-  background: radial-gradient(ellipse at 0% 0%, #ff6a000a, transparent 60%);
+  /* Black with a soft blue glow (desktop and mobile) */
+  background:
+    radial-gradient(ellipse at 15% 0%, #0083f924, transparent 60%),
+    var(--black);
 }
 .stats__inner {
   display: grid;
@@ -35,7 +38,6 @@
 @media (max-width: 760px) {
   .stats {
     padding-block: var(--section-space);
-    background: #141010;
   }
   .stats__item {
     height: 95px;

@@ -44,8 +44,7 @@
   color: var(--orange);
 }
 .hero__body {
-  border-left: 2px solid var(--orange);
-  padding: 0 0 0 32px;
+  --headline-size: clamp(58px, 6.25vw, 90px);
   max-width: 687px;
 }
 .hero__body p {
@@ -73,10 +72,17 @@
     top: -4%;
     object-fit: cover;
   }
+  /* Phones: text sits low, so darken from the bottom up, plus the blue glow */
   .hero__gradient {
     background:
-      linear-gradient(90deg, #0b0b0bb3, transparent),
-      linear-gradient(0deg, #0b0b0b80, transparent 60%);
+      radial-gradient(ellipse at 20% 75%, #0083f933, transparent 70%),
+      linear-gradient(
+        0deg,
+        var(--black) 0%,
+        #0b0b0be6 35%,
+        #0b0b0bb3 60%,
+        #0b0b0b66 100%
+      );
   }
   .hero h1 {
     font-size: 36px;
@@ -88,8 +94,7 @@
     margin-left: 6px;
   }
   .hero__body {
-    border: 0;
-    padding: 0;
+    --headline-size: 36px;
   }
   .hero__body p {
     font-size: 16px;

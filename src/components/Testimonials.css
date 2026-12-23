@@ -261,3 +261,26 @@
     font-size: 10px;
   }
 }
+
+/* Whole card links to that member's full story on the Testimonials page */
+.testimonials__card {
+  position: relative;
+}
+.testimonials__open {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--blue);
+}
+.testimonials__open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 2;
+}
+.testimonials__card.is-active:hover {
+  border-color: #0083f966;
+}

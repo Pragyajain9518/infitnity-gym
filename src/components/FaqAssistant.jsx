@@ -80,7 +80,10 @@ export default function FaqAssistant() {
         aria-controls="faq-panel"
         onClick={() => setOpen(!open)}
       >
-        <img src={open ? a.imgIcon3 : a.imgIcon2} alt="" />
+        <img
+          src={open ? '/design/close-white.svg' : '/design/chat-white.svg'}
+          alt=""
+        />
       </button>
     </aside>
   )

@@ -1,11 +1,8 @@
-import { useLayoutEffect, useRef, useState } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useRef, useState } from 'react'
 import assets from '../assets/design-assets.json'
 import { CallToAction, PageHero } from './Shared'
 import './AboutPage.css'
 
-gsap.registerPlugin(ScrollTrigger)
 const a = assets['1:1446']
 const pillars = [
   {
@@ -97,7 +94,6 @@ function ServiceContent({ pillar, index }) {
   )
 }
 export default function AboutPage() {
-  const sliderRef = useRef(null)
   const trackRef = useRef(null)
   const [expanded, setExpanded] = useState(0)
   function toggleService(index, event) {
@@ -108,36 +104,28 @@ export default function AboutPage() {
         article?.scrollIntoView({ block: 'start', behavior: 'smooth' }),
       )
   }
-  useLayoutEffect(() => {
-    const media = gsap.matchMedia()
-    media.add(
-      '(min-width: 761px) and (prefers-reduced-motion: no-preference)',
-      () => {
-        const slider = sliderRef.current,
-          track = trackRef.current
-        const distance = () => track.scrollWidth - slider.clientWidth
-        gsap.to(track, {
-          x: () => -distance(),
-          ease: 'none',
-          scrollTrigger: {
-            trigger: slider,
-            start: 'top 67px',
-            end: () => `+=${distance()}`,
-            pin: true,
-            scrub: 1,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-          },
-        })
-      },
-    )
-    return () => media.revert()
-  }, [])
+  const [slide, setSlide] = useState(0)
+  // Manual side-scrolling: arrows, dots, swipe or trackpad. The page itself
+  // keeps scrolling down normally.
+  function goTo(index) {
+    const track = trackRef.current
+    const next = Math.max(0, Math.min(pillars.length - 1, index))
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)')
+      .matches
+    track.scrollTo({
+      left: next * track.clientWidth,
+      behavior: smooth ? 'smooth' : 'auto',
+    })
+  }
+  function onTrackScroll() {
+    const track = trackRef.current
+    setSlide(Math.round(track.scrollLeft / track.clientWidth))
+  }
   return (
     <main className="about-page">
       <PageHero
         className="services-page-hero"
-        image={a.imgRectangle1}
+        image="/photos/reception-sign.jpg"
         title={
           <>
             Not Your
@@ -160,15 +148,54 @@ export default function AboutPage() {
       <section
         className="about-slider"
         id="services-method"
-        ref={sliderRef}
         aria-label="Our services"
       >
-        <div className="about-slider__track" ref={trackRef}>
+        <div
+          className="about-slider__track"
+          ref={trackRef}
+          onScroll={onTrackScroll}
+        >
           {pillars.map((pillar, index) => (
-            <article className="about-slide" key={pillar.title}>
+            <article
+              className="about-slide"
+              key={pillar.title}
+              aria-label={`${index + 1} of ${pillars.length}: ${pillar.title}`}
+            >
               <ServiceContent pillar={pillar} index={index} />
             </article>
           ))}
+        </div>
+        <div className="about-slider__controls">
+          <button
+            aria-label="Previous service"
+            onClick={() => goTo(slide - 1)}
+            disabled={slide === 0}
+          >
+            ‹
+          </button>
+          <div className="about-slider__dots">
+            {pillars.map((pillar, index) => (
+              <button
+                key={pillar.title}
+                aria-label={`Show ${pillar.title}`}
+                aria-current={slide === index}
+                onClick={() => goTo(index)}
+              >
+                <span />
+              </button>
+            ))}
+          </div>
+          <span className="about-slider__count">
+            {String(slide + 1).padStart(2, '0')} /{' '}
+            {String(pillars.length).padStart(2, '0')}
+          </span>
+          <button
+            aria-label="Next service"
+            onClick={() => goTo(slide + 1)}
+            disabled={slide === pillars.length - 1}
+          >
+            ›
+          </button>
         </div>
       </section>
       <section

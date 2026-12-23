@@ -4,30 +4,88 @@
 .accent {
   color: var(--orange);
 }
+/* Reception photo: full-bleed, sign kept in view on the right (not mirrored) */
 .services-page-hero .page-hero__visual > img {
-  width: 67.8%;
-  height: 89.47%;
-  top: 10.48%;
-  left: 31.94%;
-  transform: scaleX(-1);
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right 35%;
 }
 .services-page-hero .page-hero__body {
   max-width: 660px;
 }
 .about-slider {
-  height: max(640px, calc(100vh - 67px));
-  overflow: hidden;
+  padding-block: var(--section-space);
 }
+/* Horizontal carousel: swipe / trackpad / arrows, snaps to each service */
 .about-slider__track {
   display: flex;
-  height: 100%;
-  width: max-content;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.about-slider__track::-webkit-scrollbar {
+  display: none;
 }
 .about-slide {
-  width: 100vw;
-  flex: 0 0 100vw;
+  flex: 0 0 100%;
+  scroll-snap-align: start;
   display: flex;
   align-items: center;
+}
+.about-slider__controls {
+  width: min(1200px, calc(100% - 80px));
+  margin: 48px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+.about-slider__controls > button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #ffffff33;
+  font-size: 22px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  transition: border-color 0.2s, color 0.2s;
+}
+.about-slider__controls > button:hover:not(:disabled) {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.about-slider__controls > button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.about-slider__dots {
+  display: flex;
+  gap: 8px;
+}
+.about-slider__dots button {
+  padding: 10px 0;
+}
+.about-slider__dots span {
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: #ffffff33;
+  transition: background 0.2s;
+}
+.about-slider__dots button[aria-current='true'] span {
+  background: var(--blue);
+}
+.about-slider__count {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #ffffff80;
+  min-width: 56px;
+  text-align: center;
 }
 .about-slide__inner {
   width: min(1200px, calc(100% - 80px));
@@ -130,17 +188,6 @@
 .mobile-copy {
   display: none;
 }
-@media (prefers-reduced-motion: reduce) {
-  .about-slider {
-    height: auto;
-  }
-  .about-slider__track {
-    flex-direction: column;
-  }
-  .about-slide {
-    padding-block: var(--section-space);
-  }
-}
 @media (max-width: 1000px) and (min-width: 761px) {
   .about-slide__inner {
     gap: 32px;
@@ -163,18 +210,33 @@
   .services-page-hero h1 {
     font-size: clamp(38px, 12vw, 48px);
   }
+  .services-page-hero .page-hero__body {
+    --headline-size: clamp(38px, 12vw, 48px);
+  }
   .about-slider {
     display: none;
   }
+  /* Phones: photo as a strip on top so the INFITNITY sign is not covered by text */
   .services-page-hero .page-hero__visual > img {
     left: 0;
     top: 0;
     width: 100%;
-    height: 100%;
+    height: 280px;
     object-fit: cover;
-    object-position: 70%;
-    opacity: 0.6;
+    object-position: 74% 30%;
+    opacity: 0.9;
     transform: none;
+  }
+  .services-page-hero .page-hero__visual::after {
+    background: linear-gradient(
+      180deg,
+      transparent 0,
+      transparent 150px,
+      var(--black) 280px
+    );
+  }
+  .services-page-hero .page-hero__inner {
+    padding-top: 250px;
   }
   .services-page-hero .button--outline {
     display: none;
